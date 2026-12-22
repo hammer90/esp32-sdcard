@@ -175,7 +175,7 @@ impl<'a> SdmmcCard<'a> {
 
     pub fn read_sectors(&mut self, start_sector: usize, buf: &mut [u8]) -> Result<(), EspError> {
         let sector_size = self.sector_size() as usize;
-        if buf.len() % sector_size != 0 {
+        if !buf.len().is_multiple_of(sector_size) {
             return Err(EspError::from_non_zero(
                 NonZeroI32::new(ESP_ERR_INVALID_ARG).unwrap(),
             ));
@@ -193,7 +193,7 @@ impl<'a> SdmmcCard<'a> {
 
     pub fn write_sectors(&mut self, start_sector: usize, buf: &[u8]) -> Result<(), EspError> {
         let sector_size = self.sector_size() as usize;
-        if buf.len() % sector_size != 0 {
+        if !buf.len().is_multiple_of(sector_size) {
             return Err(EspError::from_non_zero(
                 NonZeroI32::new(ESP_ERR_INVALID_ARG).unwrap(),
             ));
@@ -312,7 +312,7 @@ impl<C: SdCard> MountedFat<C> {
 
             let mut pfatfs: *mut FATFS = std::ptr::null_mut();
             let ppfatfs: *mut *mut FATFS = &mut pfatfs;
-            let fat_drive: [u8; 3] = [(0x30 + drv).try_into().unwrap(), 0x3a, 0];
+            let fat_drive: [u8; 3] = [0x30 + drv, 0x3a, 0];
             let base_path = CString::new(mount_point)?;
             // connect base_path to fat_drive and allocate memory for fatfs
             let err = esp_vfs_fat_register(base_path.as_ptr(), &fat_drive as *const u8, 8, ppfatfs);
