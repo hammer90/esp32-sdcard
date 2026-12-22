@@ -1,6 +1,6 @@
 [package]
 name = "esp32-sdcard"
-version = "0.5.0"
+version = "0.5.1"
 authors = ["hammer90"]
 edition = "2021"
 categories = ["embedded", "hardware-support"]
@@ -15,8 +15,8 @@ readme = "README.md"
 [dependencies]
 anyhow = { version = "1.0.104", features = ["backtrace"] }
 log = "0.4.34"
-esp-idf-hal = "0.47.0"
-esp-idf-sys = "0.38.1"
+esp-idf-hal = "0.48.0"
+esp-idf-sys = "0.39.0"
 
 [build-dependencies]
 embuild = { version = "0.33.7", features = ["elf"] }
